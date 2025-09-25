@@ -1,6 +1,6 @@
 const express = require("express");
 const mongoose = require("mongoose");
-
+const loanRoutes = require('./routers/loanRoutes');
 
 const app = express();
 app.use(express.json());
@@ -28,4 +28,4 @@ mongoose
   .catch((error) => {
     console.log(error);
   });
-  app.use('/api/loans', loanRoutes);
+  app.use('/api/loans',loanRoutes);

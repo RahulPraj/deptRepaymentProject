@@ -1,48 +1,50 @@
-// loanController.js (Express version of LoanController)
+const Loan = require('../models/Loan');
 
-const express = require('express');
-const router = express.Router();
-const repaymentService = require('../services/repaymentService'); // same as in Spring
-
-// POST /api/loans
-router.post('/', async (req, res) => {
+// Add new loan
+exports.addLoan = async (req, res) => {
   try {
-    const loan = await repaymentService.saveLoan(req.body);
+    const loan = new Loan(req.body);
+    await loan.save();
     res.json(loan);
   } catch (err) {
     res.status(400).json({ error: err.message });
   }
-});
+};
 
-// GET /api/loans
-router.get('/', async (req, res) => {
+// Get all loans
+exports.getAllLoans = async (req, res) => {
   try {
-    const loans = await repaymentService.getAllLoans();
+    const loans = await Loan.find();
     res.json(loans);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
-});
+};
 
-// GET /api/loans/repayment?method=xyz
-router.get('/repayment', async (req, res) => {
+// Get repayment plan
+exports.getRepaymentPlan = async (req, res) => {
   try {
     const { method } = req.query;
-    const result = await repaymentService.calculateRepaymentPlan(method);
-    res.json(result);
+    let loans = await Loan.find();
+
+    if (method === 'snowball') {
+      loans = loans.sort((a, b) => a.principal - b.principal);
+    } else if (method === 'avalanche') {
+      loans = loans.sort((a, b) => b.interestRate - a.interestRate);
+    }
+
+    res.json(loans);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
-});
+};
 
-// DELETE /api/loans/:id
-router.delete('/:id', async (req, res) => {
+// Delete loan
+exports.deleteLoan = async (req, res) => {
   try {
-    await repaymentService.deleteLoan(req.params.id);
+    await Loan.findByIdAndDelete(req.params.id);
     res.json({ message: 'Loan deleted' });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
-});
-
-module.exports = router;
+};
