@@ -1,0 +1,43 @@
+.repayment-container {
+    margin: 30px auto;
+    max-width: 800px;
+    padding: 20px;
+    background-color: #fdfdfd;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+  }
+  
+  .repayment-container h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  
+  .repayment-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  
+  .repayment-table th,
+  .repayment-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  .repayment-table th {
+    background-color: #007bff;
+    color: white;
+  }
+  
+  .repayment-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+  
+  .repayment-table tr:hover {
+    background-color: #f1f1f1;
+    transition: 0.3s;
+  }
+  

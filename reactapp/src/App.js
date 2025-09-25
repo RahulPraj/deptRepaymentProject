@@ -1,32 +1,31 @@
-import React from 'react';
-import "./App.css";
-import Register from './Components/Register';
-import Login from './Components/Login';
-import { Navigate } from 'react-router-dom';
-
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import ErrorPage from './Components/ErrorPage';
-import CreateRecipe from './Chef/CreateRecipe';
-import ManageRecipe from './Chef/ManageRecipe';
-import DisplayRecipes from './Foodie/DisplayRecipes';
+import React, { useState, useEffect } from 'react';
+import LoanForm from './components/LoanForm';
+import RepaymentPlan from './components/RepaymentPlan';
+import { getRepaymentPlan } from './services/api';
 
 function App() {
-  return (
-   <div>
-    <BrowserRouter>
-      <Routes>
-          <Route path="login" element={<Login />} />
-          <Route path="register" element={<Register />} />
-          <Route path="createrecipe" element={<CreateRecipe />} />
-          <Route path="manage-recipes" element={<ManageRecipe />} />
-          <Route path="recipe-catalog" element={<DisplayRecipes />} />
-          <Route path="*" element={<Navigate to="/login" replace />} />
-          <Route path="error" element={<ErrorPage/>} />
+  const [loans, setLoans] = useState([]);
+  const [method, setMethod] = useState('snowball');
 
-        {/* <Route path="*" element={<Navigate to="/user/login" replace />} /> */}
-         </Routes>
-    </BrowserRouter>
-   </div>
+  const fetchPlan = async () => {
+    const res = await getRepaymentPlan(method);
+    setLoans(res.data);
+  };
+
+  useEffect(() => {
+    fetchPlan();
+  }, [method]);
+
+  return (
+    <div>
+      <h1>Debt Repayment Planner</h1>
+      <LoanForm onAdd={fetchPlan} />
+      <select value={method} onChange={(e) => setMethod(e.target.value)}>
+        <option value="snowball">Snowball</option>
+        <option value="avalanche">Avalanche</option>
+      </select>
+      <RepaymentPlan loans={loans} />
+    </div>
   );
 }
 

@@ -16,9 +16,11 @@ const corsOptions = {
 
 
 // Enable CORS with the specified options
+// T2T8siDKgOaooyLp
+// rahul971801_db_user
 app.use(cors(corsOptions));
 mongoose
-  .connect("mongodb://127.0.0.1:27017/loanDB")
+  .connect("mongodb+srv://rahul971801_db_user:T2T8siDKgOaooyLp@cluster0.tnqi8xc.mongodb.net/?retryWrites=true&w=majority")
   .then(() => {
     console.log("Database connected");
     app.listen(8080, () => {
