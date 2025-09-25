@@ -1,7 +1,6 @@
 const express = require("express");
 const mongoose = require("mongoose");
-const userRouter = require("./routers/userRouter");
-const recipeRouter = require("./routers/recipeRouter");
+
 
 const app = express();
 app.use(express.json());
@@ -19,7 +18,7 @@ const corsOptions = {
 // Enable CORS with the specified options
 app.use(cors(corsOptions));
 mongoose
-  .connect("mongodb://127.0.0.1:27017/demoname")
+  .connect("mongodb://127.0.0.1:27017/loanDB")
   .then(() => {
     console.log("Database connected");
     app.listen(8080, () => {
@@ -29,6 +28,4 @@ mongoose
   .catch((error) => {
     console.log(error);
   });
-  app.use("/user", userRouter);
-  app.use("/recipes", recipeRouter);
-  
+  app.use('/api/loans', loanRoutes);
