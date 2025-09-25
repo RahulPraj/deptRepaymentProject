@@ -1,6 +1,6 @@
 const request = require('supertest');
 const express = require('express');
-const loanRoutes = require('../routes/loanRoutes');
+const loanRoutes = require('../routers/loanRoutes');
 const Loan = require('../models/Loan');
 
 // Mock Mongoose model methods
